@@ -1,4 +1,4 @@
-﻿using GBX.NET.Engines.Game;
+using GBX.NET.Engines.Game;
 using GbxToolAPI;
 using System.Text;
 using TmEssentials;
@@ -35,10 +35,10 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
         };
 
         var prevPlayerModel = map.PlayerModel;
-        var prevAuthorTime = map.TMObjective_AuthorTime;
-        var prevGoldTime = map.TMObjective_GoldTime;
-        var prevSilverTime = map.TMObjective_SilverTime;
-        var prevBronzeTime = map.TMObjective_BronzeTime;
+        var prevAuthorTime = map.AuthorTime;
+        var prevGoldTime = map.GoldTime;
+        var prevSilverTime = map.SilverTime;
+        var prevBronzeTime = map.BronzeTime;
 
         var defaultCar = map.PlayerModel?.Id;
         if (string.IsNullOrEmpty(defaultCar))
@@ -75,7 +75,7 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
                 continue;
             }
 
-            map.PlayerModel = (car, 10003, "");
+            map.PlayerModel = new(car, 10003, "");
             map.MapUid = $"{Convert.ToBase64String(Encoding.ASCII.GetBytes(Guid.NewGuid().ToString()))[..10]}{defaultMapUid.Substring(9, 10)}ENVIMIX";
             map.MapName = string.Format(Config.MapNameFormat, defaultMapName, car);
 
@@ -93,22 +93,22 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
                 case ValidationMode.None:
                     break;
                 case ValidationMode.Fake:
-                    map.TMObjective_AuthorTime = TimeInt32.MaxValue;
-                    map.TMObjective_GoldTime = TimeInt32.MaxValue;
-                    map.TMObjective_SilverTime = TimeInt32.MaxValue;
-                    map.TMObjective_BronzeTime = TimeInt32.MaxValue;
+                    map.AuthorTime = TimeInt32.MaxValue;
+                    map.GoldTime = TimeInt32.MaxValue;
+                    map.SilverTime = TimeInt32.MaxValue;
+                    map.BronzeTime = TimeInt32.MaxValue;
                     break;
                 case ValidationMode.Real:
-                    map.TMObjective_AuthorTime = new(-1);
-                    map.TMObjective_GoldTime = new(-1);
-                    map.TMObjective_SilverTime = new(-1);
-                    map.TMObjective_BronzeTime = new(-1);
+                    map.AuthorTime = new(-1);
+                    map.GoldTime = new(-1);
+                    map.SilverTime = new(-1);
+                    map.BronzeTime = new(-1);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
             }
 
-            map.CrackPassword();
+            map.RemovePassword();
 
             var pureFileName = $"{TextFormatter.Deformat(map.MapName)}.Map.Gbx";
             var validFileName = string.Join("_", pureFileName.Split(Path.GetInvalidFileNameChars()));
@@ -121,10 +121,10 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
         map.PlayerModel = prevPlayerModel;
         map.MapName = defaultMapName;
 
-        map.TMObjective_AuthorTime = prevAuthorTime;
-        map.TMObjective_GoldTime = prevGoldTime;
-        map.TMObjective_SilverTime = prevSilverTime;
-        map.TMObjective_BronzeTime = prevBronzeTime;
+        map.AuthorTime = prevAuthorTime;
+        map.GoldTime = prevGoldTime;
+        map.SilverTime = prevSilverTime;
+        map.BronzeTime = prevBronzeTime;
 
         RestoreGates(prevGateBlocks, prevGateItems);
     }
