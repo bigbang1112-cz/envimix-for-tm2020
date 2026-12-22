@@ -8,7 +8,7 @@ public class EnvimixForTM2020Config : Config
     public bool IncludeCarSport { get; set; } = true;
     public bool IncludeCarSnow { get; set; } = true;
     public bool IncludeCarRally { get; set; } = true;
-    public bool IncludeCarDesert { get; set; } = false;
+    public bool IncludeCarDesert { get; set; } = true;
     public bool IncludeCharacterPilot { get; set; } = false;
     public ValidationMode ValidationMode { get; set; } = ValidationMode.Real;
     public bool GenerateDefaultCarVariant { get; set; }

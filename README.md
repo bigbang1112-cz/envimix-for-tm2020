@@ -19,6 +19,7 @@ You can now have multiple configs and change between them.
 MapNameFormat: '$<{0}$>.{1}' # {0} is original map name, {1} is the car's modern name
 IncludeCarSport: true
 IncludeCarSnow: true
+IncludeCarDesert: true
 IncludeCharacterPilot: true
 GenerateDefaultCarVariant: false # If to also generate the environment's default car variant
 ```
