@@ -12,7 +12,13 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
 {
     private readonly CGameCtnChallenge map;
 
-    private static readonly string[] cars = new[] { "CarSport", "CarSnow", "CarRally", "CarDesert", "CharacterPilot" };
+    private static readonly string[] cars = new[]
+    {
+        "CarSport", "CarSnow", "CarRally", "CarDesert", "CharacterPilot",
+        // Blackmarket cars
+        "CanyonCar", "ValleyCar", "LagoonCar", "StadiumCar", "TrafficCar",
+        "DesertCar", "SnowCar", "RallyCar", "IslandCar", "BayCar", "CoastCar"
+    };
     private static readonly string[] envs = new[] { "Stadium", "Snow", "Rally", "Desert" };
 
     public EnvimixForTM2020Config Config { get; set; } = new();
@@ -31,7 +37,9 @@ public class EnvimixForTM2020Tool : ITool, IHasOutput<IEnumerable<NodeFile<CGame
 
         var includes = new[]
         {
-            Config.IncludeCarSport, Config.IncludeCarSnow, Config.IncludeCarRally, Config.IncludeCarDesert, Config.IncludeCharacterPilot
+            Config.IncludeCarSport, Config.IncludeCarSnow, Config.IncludeCarRally, Config.IncludeCarDesert, Config.IncludeCharacterPilot,
+            Config.IncludeCanyonCar, Config.IncludeValleyCar, Config.IncludeLagoonCar, Config.IncludeStadiumCar, Config.IncludeTrafficCar,
+            Config.IncludeDesertCar, Config.IncludeSnowCar, Config.IncludeRallyCar, Config.IncludeIslandCar, Config.IncludeBayCar, Config.IncludeCoastCar
         };
 
         var prevPlayerModel = map.PlayerModel;

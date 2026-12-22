@@ -21,6 +21,17 @@ IncludeCarSport: true
 IncludeCarSnow: true
 IncludeCarDesert: true
 IncludeCharacterPilot: true
+IncludeCanyonCar: false # Blackmarket car
+IncludeValleyCar: false # Blackmarket car
+IncludeLagoonCar: false # Blackmarket car
+IncludeStadiumCar: false # Blackmarket car
+IncludeTrafficCar: false # Blackmarket car
+IncludeDesertCar: false # Blackmarket car
+IncludeSnowCar: false # Blackmarket car
+IncludeRallyCar: false # Blackmarket car
+IncludeIslandCar: false # Blackmarket car
+IncludeBayCar: false # Blackmarket car
+IncludeCoastCar: false # Blackmarket car
 GenerateDefaultCarVariant: false # If to also generate the environment's default car variant
 ```
 
