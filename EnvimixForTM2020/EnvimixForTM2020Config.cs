@@ -9,7 +9,7 @@ public class EnvimixForTM2020Config : Config
     public bool IncludeCarSnow { get; set; } = true;
     public bool IncludeCarRally { get; set; } = true;
     public bool IncludeCarDesert { get; set; } = true;
-    public bool IncludeCharacterPilot { get; set; } = false;
+    public bool IncludeCharacterPilot { get; set; }
     public bool IncludeCanyonCar { get; set; }
     public bool IncludeValleyCar { get; set; }
     public bool IncludeLagoonCar { get; set; }

@@ -20,7 +20,7 @@ MapNameFormat: '$<{0}$>.{1}' # {0} is original map name, {1} is the car's modern
 IncludeCarSport: true
 IncludeCarSnow: true
 IncludeCarDesert: true
-IncludeCharacterPilot: true
+IncludeCharacterPilot: false
 IncludeCanyonCar: false # Blackmarket car
 IncludeValleyCar: false # Blackmarket car
 IncludeLagoonCar: false # Blackmarket car
